@@ -5,12 +5,14 @@
 #' and return a clustering of that dataset.
 #'
 #' @param input Input dataset to cluster (numeric matrix).
-#' @param epsilon Radius of each range search.  Default value "1"
-#'   (numeric).
+#' @param epsilon Radius of each range search. (Deprecated: use 'radius'
+#'   parameter instead!.  Default value "0.5" (numeric).
 #' @param min_size Minimum number of points for a cluster.  Default value
 #'   "5" (integer).
 #' @param naive If set, brute-force range search (not tree-based) will be
 #'   used.  Default value "FALSE" (logical).
+#' @param radius Radius of each range search.  Default value "0.5"
+#'   (numeric).
 #' @param selection_type If using point selection policy, the type of
 #'   selection to use ('ordered', 'random').  Default value "ordered"
 #'   (character).
@@ -34,9 +36,9 @@
 #' or brute-force range search may also be used.
 #' 
 #' The input dataset to be clustered may be specified with the "input"
-#' parameter; the radius of each range search may be specified with the
-#' "epsilon" parameters, and the minimum number of points in a cluster may be
-#' specified with the "min_size" parameter.
+#' parameter; the radius of each range search may be specified with the "radius"
+#' parameters, and the minimum number of points in a cluster may be specified
+#' with the "min_size" parameter.
 #' 
 #' The "assignments" and "centroids" output parameters may be used to save the
 #' output of the clustering. "assignments" contains the cluster assignments of
@@ -58,12 +60,13 @@
 #' # 0.5 and a minimum cluster size of 5 is given below:
 #' # 
 #' # \dontrun{
-#' # dbscan(input=input, epsilon=0.5, min_size=5)
+#' # dbscan(input=input, radius=0.5, min_size=5)
 #' # }
 dbscan <- function(input,
-                   epsilon = 1,
+                   epsilon = 0.5,
                    min_size = 5,
                    naive = FALSE,
+                   radius = 0.5,
                    selection_type = "ordered",
                    single_mode = FALSE,
                    tree_type = "kd",
@@ -83,6 +86,8 @@ dbscan <- function(input,
   SetParamInt(p, "min_size", min_size)
 
   SetParamBool(p, "naive", naive)
+
+  SetParamDouble(p, "radius", radius)
 
   SetParamString(p, "selection_type", selection_type)
 

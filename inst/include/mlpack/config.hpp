@@ -69,7 +69,7 @@
 // if your system does not need image processing (e.g. embedded systems).
 //
 #if !defined(MLPACK_DISABLE_STB)
-  #define MLPACK_DISABLE_STB
+  // #define MLPACK_DISABLE_STB
 #endif
 
 //
@@ -115,19 +115,11 @@
 #endif
 
 //
-// MLPACK_ENABLE_HTTPLIB is used to enable usage of locally installed
-// cpp-httplib.
-//
-#if !defined(MLPACK_ENABLE_HTTPLIB)
-  // #define MLPACK_ENABLE_HTTPLIB
-#endif
-
-//
 // MLPACK_DISABLE_HTTPLIB is used to disable usage of locally installed
 // cpp-httplib.
 //
 #if !defined(MLPACK_DISABLE_HTTPLIB)
-  #define MLPACK_DISALBLE_HTTPLIB
+  // #define MLPACK_DISABLE_HTTPLIB
 #endif
 
 //
@@ -144,8 +136,23 @@
 #endif
 
 #ifdef MLPACK_DISABLE_HTTPLIB
-  #undef MLPACK_ENABLE_HTTPLIB
   #undef MLPACK_USE_SYSTEM_HTTPLIB
 #endif
+
+// MLPACK_USE_ZLIB enables decompression for gzip-compressed datasets.
+#if !defined(MLPACK_USE_ZLIB)
+  // #define MLPACK_USE_ZLIB
+#endif
+
+// MLPACK_DISABLE_REMOTE_DATASET_CACHE disables the download cache.
+// This feature is enabled by default.
+#if !defined(MLPACK_DISABLE_REMOTE_DATASET_CACHE)
+  // #define MLPACK_DISABLE_REMOTE_DATASET_CACHE
+#endif
+
+// MLPACK_REMOTE_DATASET_CACHE_DIR can be set to override the default cache
+// directory.  If not set, the default is $HOME/.mlpack/cache/ on POSIX and
+// %APPDATA%\mlpack\cache\ on Windows.
+// #define MLPACK_REMOTE_DATASET_CACHE_DIR "/custom/cache/path/"
 
 #endif
